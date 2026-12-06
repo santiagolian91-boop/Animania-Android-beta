@@ -1,0 +1,18 @@
+{
+  "buttons": [
+    {
+      "button": "buttonA",
+      "graphic": "a",
+      "x": 1140,
+      "y": 596,
+      "color": "0xFFE53935"
+    },
+    {
+      "button": "buttonB",
+      "graphic": "b",
+      "x": 1016,
+      "y": 596,
+      "color": "0xFFFFC107"
+    }
+  ]
+}

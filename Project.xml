@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+
+	<!-- ______________________ Aplicación ______________________ -->
+
+	<meta title="Animania Engine" package="com.animania.engine" version="0.1.0" company="Animania" />
+	<app main="Main" path="export" file="AnimaniaEngine" />
+
+	<!-- ______________________ Ventana ______________________ -->
+
+	<window width="1280" height="720" fps="60" background="#000000" hardware="true" vsync="false" />
+	<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" />
+	<window if="mobile" orientation="landscape" fullscreen="true" width="0" height="0" />
+
+	<!-- ______________________ Rutas ______________________ -->
+
+	<set name="BUILD_DIR" value="export/debug" if="debug" />
+	<set name="BUILD_DIR" value="export/release" unless="debug" />
+
+	<classpath name="source" />
+	<assets path="assets" />
+	<icon path="icon.png" />
+
+	<!-- ______________________ Librerías ______________________ -->
+
+	<haxelib name="flixel" />
+	<haxelib name="hscript" />
+
+	<!-- ______________________ Android ______________________ -->
+
+	<!-- Los móviles actuales son de 64 bits; se incluye también 32 bits por compatibilidad. -->
+	<architecture name="arm64" if="android" />
+	<architecture name="armv7" if="android" />
+
+	<!-- ______________________ Defines ______________________ -->
+
+	<!-- Plugins (hscript) en content/plugins. Quita esta línea para compilar sin ellos. -->
+	<haxedef name="PLUGINS" />
+	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />
+	<haxedef name="FLX_NO_DEBUG" unless="debug" />
+
+</project>

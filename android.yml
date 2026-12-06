@@ -1,0 +1,55 @@
+name: Compilar APK de Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  android:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.3.7
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r21e
+
+      - name: Instalar librerías de Haxe
+        run: |
+          haxelib setup ~/haxelib
+          haxelib install lime 8.2.2 --quiet || haxelib install lime --quiet
+          haxelib install openfl 9.4.1 --quiet || haxelib install openfl --quiet
+          haxelib install flixel 5.9.0 --quiet || haxelib install flixel --quiet
+          haxelib install hscript 2.5.0 --quiet || haxelib install hscript --quiet
+          haxelib install hxcpp 4.3.2 --quiet || haxelib install hxcpp --quiet
+          haxelib list
+
+      - name: Configurar Lime para Android
+        run: |
+          haxelib run lime setup -alias -y
+          haxelib run lime config ANDROID_SDK "$ANDROID_HOME"
+          haxelib run lime config ANDROID_NDK_ROOT "${{ steps.ndk.outputs.ndk-path }}"
+          haxelib run lime config JAVA_HOME "$JAVA_HOME"
+          haxelib run lime config ANDROID_SETUP true
+
+      - name: Compilar APK (debug, ya firmado para instalar)
+        run: haxelib run lime build android -debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnimaniaEngine-apk
+          path: export/**/*.apk
+          if-no-files-found: error

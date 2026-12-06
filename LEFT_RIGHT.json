@@ -1,0 +1,18 @@
+{
+  "buttons": [
+    {
+      "button": "buttonLeft",
+      "graphic": "left",
+      "x": 16,
+      "y": 596,
+      "color": "0xFFC24B99"
+    },
+    {
+      "button": "buttonRight",
+      "graphic": "right",
+      "x": 140,
+      "y": 596,
+      "color": "0xFFF9393F"
+    }
+  ]
+}

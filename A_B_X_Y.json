@@ -1,0 +1,32 @@
+{
+  "buttons": [
+    {
+      "button": "buttonA",
+      "graphic": "a",
+      "x": 1140,
+      "y": 596,
+      "color": "0xFFE53935"
+    },
+    {
+      "button": "buttonB",
+      "graphic": "b",
+      "x": 1016,
+      "y": 596,
+      "color": "0xFFFFC107"
+    },
+    {
+      "button": "buttonX",
+      "graphic": "x",
+      "x": 1140,
+      "y": 472,
+      "color": "0xFF2196F3"
+    },
+    {
+      "button": "buttonY",
+      "graphic": "y",
+      "x": 1016,
+      "y": 472,
+      "color": "0xFF4CAF50"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "buttons": [
+    {
+      "button": "buttonP",
+      "graphic": "p",
+      "x": 1168,
+      "y": 12,
+      "color": "0xFFFFFFFF",
+      "size": 96
+    }
+  ]
+}
